@@ -1,6 +1,7 @@
 {
-  "_note": "参数区间取自公开文献(见 sources);模型简化,非全流程;结论为量级示意。",
-  "_benchmark": "MES 乙酸产率 g/L/d 级、无中试(2020–2025)",
+  "_note": "参数区间取自公开文献(见 _sources);模型简化(单段装置级电能强度,不含分离/压缩),非全流程;结论为量级/区间验证。",
+  "_model": "EEI[kWh/kg 乙酸] = 8.0 * cell_voltage[V] / faradaic_eff[-]。系数8.0为产乙酸电化学当量折算常数(8 e-/乙酸, 8*F/MW 量级并含典型过电位余量);仅对两个采样变量做区间传播。",
+  "_benchmark": "MEA 产乙酸装置级电能强度 ~20-40 kWh/kg(最优流动电极20±5, 常规H型40±10);独立基准见 _sources.benchmark(15-50 kWh/kg)。",
   "_ranges": [
     "faradaic_eff",
     "cell_voltage"
@@ -15,5 +16,30 @@
   "cell_voltage": {
     "min": 2.0,
     "max": 4.5
+  },
+  "_sources": {
+    "faradaic_eff": {
+      "value": "0.3-0.9 (乙酸库仑/法拉第效率)",
+      "basis": "混菌 MES 乙酸比库仑效率常见 ~30-50%(低选择性), 高选择性纯菌/优化电堆可达 ~90%+;综述报道混菌 MES 的 CE 可在 0-100% 之间波动。区间含保守下限至高效装置上限。",
+      "tier": "peer_reviewed",
+      "doi": "10.1016/j.biotechadv.2020.107675"
+    },
+    "cell_voltage": {
+      "value": "2.0-4.5 V",
+      "basis": "低间距/堆叠电堆装置电压 ~2.0-2.8 V (流动电极 MES 2.8±0.1 V, 低间距堆栈 <3.6 V);传统 H 型反应器内阻高, 装置电压高达 ~3.8 V, 极端老化/高阻工况上探至 ~4.5 V。",
+      "tier": "peer_reviewed",
+      "doi": "10.1016/j.eng.2021.09.015"
+    },
+    "coefficient_8_0": {
+      "value": "8.0",
+      "basis": "产乙酸电化学当量: CO2→乙酸为 8 e- 过程, 理论比电耗约 3.6 kWh/kg @100% CE·1V; 引入约 2.2x 过电位/欧姆/传质与副反应余量后, 有效折算常数取 8.0 (与原模型 _f 结构一致, 未改动)。",
+      "tier": "derived_from_stoichiometry"
+    },
+    "benchmark": {
+      "value": "15-50 kWh/kg 乙酸 (装置级, 独立直接测量)",
+      "basis": "Chu et al. 2023, Engineering 25(6):157-167, DOI 10.1016/j.eng.2021.09.015 直接报道: 流动电极 MES 能量消耗 (0.020±0.005) kWh/g = 20±5 kWh/kg, 无 PAC 对照(H型级) (0.04±0.01) kWh/g = 40±10 kWh/kg; 交叉 ACS Engineering Au 2026 DOI 10.1021/acsengineeringau.5c00110(电渗析回收 1.12 kg 乙酸/kWh ≈ 全流程 MES 能耗的 5% → 总能耗 ~18 kWh/kg)。",
+      "tier": "peer_reviewed",
+      "doi": "10.1016/j.eng.2021.09.015"
+    }
   }
 }

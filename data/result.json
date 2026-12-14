@@ -4,5 +4,5 @@
   "p90": 77.208,
   "mean": 48.024,
   "unit": "kWh/kg 乙酸",
-  "benchmark": "MES 乙酸产率 g/L/d 级、无中试(2020–2025)"
+  "benchmark": "MEA 产乙酸装置级电能强度 ~20-40 kWh/kg(最优流动电极20±5, 常规H型40±10);独立基准见 _sources.benchmark(15-50 kWh/kg)。"
 }
